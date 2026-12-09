@@ -1,5 +1,5 @@
 Names: Sharon Kuang, Bryan Li
-utlns: skuang01, bli
+utlns: skuang01, bli20
 
 Answer the questions below, and submit your answers under the assignment
 "gerp Design Checkoff" on Gradescope. You must sign up for a design checkoff
@@ -9,97 +9,134 @@ Make sure to submit this file *prior* to your design checkoff.
 For each question, give as much detail as you feel is necessary.
 
 1. What classes and structs will you implement for your program? For each class,
-   provide a list of public functions of that class; for each struct, provide a
-   list of member variables.
+   provide a list of public functions of that class; for each struct, provide a
+   list of member variables.
 
-Answer: The classes we will be implementing in our program 
-        
+Answer: 
+
+Classes: Gerp, HashTable
+
+Gerp class functions: constructor/destructor, reads user input for commands 
+
+Hash class functions: constructor/destructor
+- there will be two different hashes made: one for case-sensitive, other for case-insensitive
+
+Structs: 
+- info associated with the word: the actual line (string), how to get to the directory (string)
+- all occurrences of one word: string of the word (case-sensitive), where the exact spelling is located at
+- where the word is: the line # that the word is at, which file the word is in
+
+
 2. Describe the index that you will build for querying. What specific data
-   structures will you use to build this index? *Important*: Bring an
-   accompanying drawing of your index structure when you come to your checkoff.
+   structures will you use to build this index? *Important*: Bring an
+   accompanying drawing of your index structure when you come to your checkoff.
 
-Answer: 
+Answer: 
+
+Bigger hash: has a case-insensitive version of the word(all lowercase) that maps to the smaller hash table 
+
+Smaller hash that goes inside the bigger hash: has the case-sensitive version of the words and maps to the occurrence of each version of that word
+
+data structure to build index:
 
 3. To use your index, you will use something for lookup (the key) and you will
-   get some associated data back (the value). What are the C++ *types* of your
-   index's key and value? Examples of valid types: int, string,
-   vector<string>, vector<list<string>>; you may also define custom types using
-   structs/classes, e.g., Animal and vector<Animal> are valid types if you
-   define a struct/class named Animal. If your key/value types involve custom
-   classes/structs, they should be included in your answer to question #1.
-                
+   get some associated data back (the value). What are the C++ *types* of your
+   index's key and value? Examples of valid types: int, string,
+   vector<string>, vector<list<string>>; you may also define custom types using
+   structs/classes, e.g., Animal and vector<Animal> are valid types if you
+   define a struct/class named Animal. If your key/value types involve custom
+   classes/structs, they should be included in your answer to question #1.
+                
 Answer:
 
-   hash #1
-   Key type: each a different word (string)
-   Value type: hash #2
+case-sensitive case:
+   hash #1 (bigger)
+   Key type: each a different word (string)
+   Value type: hash #2
 
-   hash #2
-   key type: variation of the one word (string)
-   value type: the line that the word is on (string)
+   hash #2 (smaller)
+   key type: variation of the one word (string)
+   value type: the line that the word is on (string)
 
-4. Explain what a collision is versus having multiple lines associated with 
-   a particular word. Write (and/or draw) out an example of when a 
-   collision occurs. Write (and/or draw) out an example of when multiple 
-   lines associated with a single word. 
+4. Explain what a collision is versus having multiple lines associated with 
+   a particular word. Write (and/or draw) out an example of when a 
+   collision occurs. Write (and/or draw) out an example of when multiple 
+   lines associated with a single word. 
 
 Answer:
+   A collision is when 2 different keys map to the same bucket in an array 
+   because their hash values are equal. 
+      Ex. if our hash table has a cap of 5:
+         hash(cat) % 5 = 3
+         hash(dog) % 5 = 3
+   In the context of gerp, a collision could be multiple lines having the same 
+   word
+      Ex. line 1: hello, this is gerp
+          line 2: what is a gerp
 
 5. What do you expect the *space* complexity of your index will be? How many
-   times will a single line be stored according to your data structures?
+   times will a single line be stored according to your data structures?
 
-Answer: 
+Answer: 
+
+   We expect the space complexity to be O(n)  
 
 6. What is the time complexity of *building* your index? If you refer to some
-   variable, be sure to specify what the variable refers to, e.g., in "O(n)",
-   state explicitly what "n" is.
+   variable, be sure to specify what the variable refers to, e.g., in "O(n)",
+   state explicitly what "n" is.
 
-Answer: 
-                
-7. What is the time complexity of *using* your index for lookup? As above,
-   be specific about variables you use.
+Answer: 
+We expect the time complexity to be O(n), where n is just the number of words in the files. Insertion for these words takes O(1), so inserting n words will just be O(n).   7. What is the time complexity of *using* your index for lookup? As above,
+   be specific about variables you use.
 
-Answer: 
-
+Answer: The expected time complexity for lookup is O(size + lines), where size is the length of the search word, and lines is the number of lines that contain the word we find.  
 8. How will you handle case-sensitive search?
-   What is the time complexity (should be close to O(1))?
+   What is the time complexity (should be close to O(1))?
 
-Answer:
+Answer: 
+We would use the outer hash to find the lowercase verion of the hash. Then get the inner hash table to find the exact word we are searching for and return all the lines that the user’s word is on. The expected time complexity would be O(1), but more precisely, the search for the lowercase word in the outer hash and then the word search in the inner hash, and finally printing the lines
 
 9. How will you handle case-insensitive search?
-   What is the time complexity (should be close to O(1))?
+   What is the time complexity (should be close to O(1))?
 
-Answer:
+Answer: 
 
-10. How are you handling duplicate words within a line? Consider these two example 
-   lines: 
+We would store all the words as its own key in the bigger hash in the form of all lower-case letters. These keys would map to all the occurences of the words on the smaller/inner hash, which we would then print out all the occurances(line) to the user to see.
+The time complexity would be O(number of versions of that word is in the file + number of matches + search for the lower-case word in the outer hash + printing all the lines that the user's word is on) = O(1)
 
-      (i) the cat and the dog 
-      (ii) the cat and THE dog 
+10. How are you handling duplicate words within a line? Consider these two example 
+   lines: 
 
-   If a user does a case sensitive query on line (i) it should report 'the' only 
-   once by showing the line only once in the output. How will you do this? 
+      (i) the cat and the dog 
+      (ii) the cat and THE dog 
 
-   If a user does a case insensitive query on line (ii) it should report 'the' 
-   only once by showing the line only once in the output. How will you do this? 
+   If a user does a case sensitive query on line (i) it should report 'the' only 
+   once by showing the line only once in the output. How will you do this? 
 
-Answer: 
+   If a user does a case insensitive query on line (ii) it should report 'the' 
+   only once by showing the line only once in the output. How will you do this? 
+
+Answer: 
+
+for line(i): we would track if the line is already seen or not during the user's search for the chosen word
+
+for line(ii): since they would have the same line number stored in the smaller hash, 
 
 11. How will you test your implementation and what specific evidence of testing
-    will you submit?
+    will you submit?
 
-Answer: 
-for phase 1, we will use the 
-We will test with the provided provided directories, 
+Answer: 
+for phase 1, we will use the 
+We will test with the provided provided directories, 
 
 12. What is your schedule for completing this assignment? Include specific dates
-    and the tasks that you would like to accomplish by each date. Do not forget
-    testing!
+    and the tasks that you would like to accomplish by each date. Do not forget
+    testing!
 
-Answer: 
+Answer: 
 12/5: finish checkoff and finish code for phase 1
 12/6: checkoff meeting
 12/7: submit phase 1
 12/8: meet and get lots done
-12/11+12: get most of code done (should be basically done by sat)
+12/11+12: get most of code done (should be basically done by sat) and start testing
 12/13+14: finialize and submit gerp

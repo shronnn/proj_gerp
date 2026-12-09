@@ -1,0 +1,92 @@
+/*******************************************************************************
+* CS 15: PROJ_GERP
+* README
+* Author: Sharon Kuang (skuang01) and Bryan Li (bli20)
+* Date: 12/7/2026
+*******************************************************************************/
+
+Program Purpose:
+---------------
+
+    You should describe the purpose of your program. This can
+    and should be done in three sentences or less, but it's
+    important to think hard about what information would be
+    useful to a potential user of your program.
+    Namely, the implementation details of a program are
+    almost always irrelevant to its purpose.
+    The only acceptable implementation details in a program
+    purpose should be high-level and relevant to the user
+    (see the description of .h header file comments for
+    an example).
+
+
+Compile/run:
+-----------
+
+phase 1: unit_test
+
+
+Acknowledgments:
+---------------
+
+
+Files:
+-----
+    unit_tests.h: Unit tests for functions phase 1
+
+    README: This file
+
+    Makefile: File to build the program
+
+
+Architectural Overview: (if applicable)
+----------------------
+
+    Not required for all homeworks (usually required for
+    projects). The spec for applicable projects will
+    outline what is required here.
+
+
+Data Structures and Algorithms:
+------------------------------
+
+    An outline of the data structures and algorithms that you
+    used. Given that this is a data structures class, you
+    need to always discuss the ADT that you used, the data
+    structure that you used to implement it, and justify why
+    you used that data structure. There could be a number of
+    data structures for an assignment. Discuss each one, and
+    why it was the correct choice for the task at hand. In
+    addition to discussing the features of the data structure,
+    please include (with some justification/explanation) two
+    other situations/circumstances/problems where you could
+    utilize it. The algorithm overview is always relevant.
+    Please pick a couple interesting/complex algorithms that
+    came up in the project and discuss them here.
+
+
+Testing:
+-------
+
+    You should describe, chronologically and in detail, how
+    you tested and debugged your program as you were working on
+    it. In this course, you will be required to write unit tests
+    for every program you write. This is your chance to convince
+    the grader that you thoughtfully and thoroughly tested your
+    program as you were writing it. Include, for example,
+    information about how you isolated and tested particularly
+    tricky functions, and describe bugs you found while unit
+    testing and how you fixed those, or edge cases that came up
+    through your testing.
+
+
+README Questions: (if applicable)
+----------------
+
+    Sometimes the spec will include questions that should be
+    answered in your README. It's worth noting here that those
+    tend to be a significant portion of your grade.
+
+
+Hours Spent: 4 hours
+-----------
