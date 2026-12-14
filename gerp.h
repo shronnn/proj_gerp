@@ -1,5 +1,5 @@
-#ifndef __GERP_H
-#define __GERP_H
+#ifndef GERP_H
+#define GERP_H
 
 #include <fstream>
 #include <iostream>
@@ -7,29 +7,31 @@
 #include <vector>
 #include "FSTree.h"
 #include "DirNode.h"
+#include "hash.h"
 
 class Gerp {
     public:
-        void run(const string &dir, const string &outfile);
+        void run(const std::string &dir, const std::string &outName);
     private:
         struct LineInfo{
-            string info; //the entire line in the file
+            std::string info; //the entire line in the file
             int file_index; //int of which file the line is from
             int line_num; //which line
         };
-        vector<string> file_paths; //list of the path for every file
-        vector<LineInfo> all_lines; //every line in the directory is in here
-        Hash index; //connects all the words to the list of lines
-        ofstream outfile; //the file that the results are put into
+        std::vector<string> file_paths; //list of the path for every file
+        std::vector<LineInfo> all_lines; //every line in the directory is in here
+        HashTable index; //connects all the words to the list of lines
+        std::ofstream outfile; //the file that the results are put into
 
-        void make_index(const string &dir);
-        void index_dir(DirNode *node, const string &path);
-        void index_file(const string &path);
-        void index_line(const string &line, int line_index);
-        void handle_part(const string &part, int line_index);
+        void make_index(const std::string &dir);
+        void index_dir(DirNode *node, const std::string &path);
+        void index_file(const std::string &path);
+        void index_line(const std::string &line, int line_index);
+        void handle_part(const std::string &part, int line_index);
         void cmd_loop();
-        void search(const string &search, bool insensitive);
-        void print_results(const vector<int> &lines);
+        void search(const std::string &search, bool insensitive);
+        void print_results(const std::vector<int> &lines);
+        string toLower(const std::string &s);
 };
 
 #endif

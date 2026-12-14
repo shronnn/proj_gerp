@@ -1,3 +1,14 @@
+/*
+ * hash.cpp
+ *
+ * CS 15 - Project 4: gerp
+ *
+ * Purpose:
+ * Implements two hash tables using separate chaining.
+ * The outer table indexes lowercase words, while the
+ * inner table stores exact-case words and their line IDs.
+ */
+
 #include <string>
 #include <vector>
 #include <functional>
@@ -9,6 +20,13 @@ using namespace std;
  *  Inner Hash Table
  */
 
+/*
+ * name:      InnerHashTable
+ * purpose:   Initializes an empty case-sensitive hash table.
+ * arguments: None.
+ * returns:   None.
+ * effects:   Allocates the initial buckets and sets entryCount to 0.
+ */
 InnerHashTable::InnerHashTable()
 {
     currentTableSize = INITIAL_TABLE_SIZE;
@@ -16,7 +34,14 @@ InnerHashTable::InnerHashTable()
 
     buckets.resize(currentTableSize);
 }
-
+/*
+ * name:      insert
+ * purpose:   Inserts a word and its associated line ID.
+ * arguments: a string for the exact-case word to insert and
+ *            an int for the ID of the line containing the word
+ * returns:   nothing
+ * effects:   Modifies the hash table and may resize it.
+ */
 void InnerHashTable::insert(string word, int lineId)
 {
     int index = hashFunction(word);
@@ -35,8 +60,6 @@ void InnerHashTable::insert(string word, int lineId)
             return;
         }
     }
-
-    // Create a new entry
     InnerTableValue newEntry;
     newEntry.exactWord = word;
     newEntry.lineInfo.push_back(lineId);
@@ -49,7 +72,14 @@ void InnerHashTable::insert(string word, int lineId)
         resize();
     }
 }
-
+/*
+ * name:      find
+ * purpose:   Searches for an exact-case word.
+ * arguments: a string for the word to search for
+ * returns:   A pointer to the word's line IDs, or nullptr
+ *            if the word does not exist.
+ * effects:   None.
+ */
 const vector<int> *InnerHashTable::find(string word) const
 {
     int index = hashFunction(word);
@@ -62,12 +92,25 @@ const vector<int> *InnerHashTable::find(string word) const
 
     return nullptr;
 }
-
+/*
+ * name:      hashFunction
+ * purpose:   Calculates the bucket index for an exact-case word.
+ * arguments: word - the word to hash.
+ * returns:   The bucket index for the word.
+ * effects:   None.
+ */
 int InnerHashTable::hashFunction(string word) const
 {
     return hash<string>{}(word) % currentTableSize;
 }
-
+/*
+ * name:      resize
+ * purpose:   Doubles the table capacity when the load factor is
+ *            too high and rehashes all existing entries.
+ * arguments: None.
+ * returns:   Nothing.
+ * effects:   Modifies the bucket array and currentTableSize.
+ */
 void InnerHashTable::resize()
 {
     int newSize = currentTableSize * 2;
@@ -91,6 +134,13 @@ void InnerHashTable::resize()
     currentTableSize = newSize;
 }
 
+/*
+ * name:      size
+ * purpose:   Gets the number of distinct exact-case words stored.
+ * arguments: None.
+ * returns:   The number of entries in the inner hash table.
+ * effects:   None.
+ */
 int InnerHashTable::size() const
 {
     return entryCount;
@@ -99,6 +149,14 @@ int InnerHashTable::size() const
 /*
  * Outer Hash Table
  */
+
+/*
+ * name:      HashTable
+ * purpose:   Initializes an empty outer hash table.
+ * arguments: None.
+ * returns:   None.
+ * effects:   Allocates the initial buckets and sets entryCount to 0.
+ */
 HashTable::HashTable()
 {
     currentTableSize = INITIAL_TABLE_SIZE;
@@ -106,7 +164,17 @@ HashTable::HashTable()
 
     hashTable.resize(currentTableSize);
 }
-
+/*
+ * name:      insert
+ * purpose:   Inserts a lowercase word into the outer table and
+ *            stores its exact capitalization and line ID in the
+ *            corresponding inner hash table.
+ * arguments: lowercaseWord - the lowercase key.
+ *            exactWord - the original capitalization of the word.
+ *            lineId - the ID of the line containing the word.
+ * returns:   Nothing.
+ * effects:   Modifies the hash tables and may resize them.
+ */
 void HashTable::insert(string lowercaseWord, string exactWord, int lineId)
 {
     int index = hashFunction(lowercaseWord);
@@ -134,7 +202,14 @@ void HashTable::insert(string lowercaseWord, string exactWord, int lineId)
         resize();
     }
 }
-
+/*
+ * name:      find
+ * purpose:   Searches for a lowercase word in the outer table.
+ * arguments: lowercaseWord - the lowercase key to find.
+ * returns:   A pointer to the matching OuterTableValue, or
+ *            nullptr if the word does not exist.
+ * effects:   None.
+ */
 const OuterTableValue *HashTable::find(string lowercaseWord) const
 {
     int index = hashFunction(lowercaseWord);
@@ -147,7 +222,13 @@ const OuterTableValue *HashTable::find(string lowercaseWord) const
 
     return nullptr;
 }
-
+/*
+ * name:      hashFunction
+ * purpose:   Calculates the bucket index for a lowercase word.
+ * arguments: word - the lowercase word to hash.
+ * returns:   The bucket index for the word.
+ * effects:   None.
+ */
 int HashTable::hashFunction(string word) const
 {
     return hash<string>{}(word) % currentTableSize;
