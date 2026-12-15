@@ -29,9 +29,9 @@ class Gerp {
         void index_line(const std::string &line, int line_index);
         void handle_part(const std::string &part, int line_index);
         void cmd_loop();
-        void search(const std::string &search, bool insensitive);
+        void search(const std::string &search, bool insens);
         void print_results(const std::vector<int> &lines);
-        string toLower(const std::string &s);
+        string to_lower(const std::string &s);
 };
 
 #endif

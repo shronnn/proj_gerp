@@ -23,25 +23,28 @@
 ## You do not need to modify or further comment this rule!
 ##
 
-CXX = clang++
-CXXFLAGS = -g3 -Wall -Wextra -Wpedantic -Wshadow -O2
+CXX      = clang++
+CXXFLAGS = -g3 -Wall -Wextra -Wpedantic -Wshadow -O2 -std=c++11
+LDFLAGS  = -g3
 
-# all: processing.o
+gerp: main.o gerp.o hash.o processing.o FSTree.o DirNode.o
+	$(CXX) $(LDFLAGS) -o gerp $^
 
-# processing.o: processing.cpp processing.h FSTree.h DirNode.h
-# 	$(CXX) $(CXXFLAGS) -c processing.cpp
+main.o: main.cpp gerp.h hash.h FSTree.h DirNode.h
+	$(CXX) $(CXXFLAGS) -c main.cpp
 
-# unit_test: unit_tests.h processing.o FSTree.o DirNode.o
-# 	$(CXX) $(CXXFLAGS) -o unit_test processing.o FSTree.o DirNode.o
+gerp.o: gerp.cpp gerp.h hash.h processing.h FSTree.h DirNode.h
+	$(CXX) $(CXXFLAGS) -c gerp.cpp
 
-unit_test: unit_test_driver.o processing.o FSTree.o DirNode.o
-	$(CXX) $(LDFLAGS) -o a.out unit_test_driver.o processing.o FSTree.o DirNode.o
-
-unit_test_driver.o: unit_test_driver.cpp unit_tests.h processing.h DirNode.h FSTree.h
-	$(CXX) $(CXXFLAGS) -c unit_test_driver.cpp
+hash.o: hash.cpp hash.h
+	$(CXX) $(CXXFLAGS) -c hash.cpp
 
 processing.o: processing.cpp processing.h FSTree.h DirNode.h
 	$(CXX) $(CXXFLAGS) -c processing.cpp
+
+unit_test: unit_test_driver.o hash.o processing.o FSTree.o DirNode.o
+	$(CXX) $(CXXFLAGS) $^
+
 clean:
 	@find . -type f \( \
 		-name '*.o' ! -name 'FSTree.o' ! -name 'DirNode.o' \
