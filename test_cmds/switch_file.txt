@@ -1,0 +1,5 @@
+we
+@f switched_output.txt
+We
+@i deep
+@q

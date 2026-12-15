@@ -1,0 +1,42 @@
+we Not Found. Try with @insensitive or @i.
+We Not Found. Try with @insensitive or @i.
+WE Not Found. Try with @insensitive or @i.
+champions Not Found. Try with @insensitive or @i.
+Champions Not Found. Try with @insensitive or @i.
+potato Not Found. Try with @insensitive or @i.
+ Not Found. Try with @insensitive or @i.
+ Not Found. Try with @insensitive or @i.
+potatoxyz Not Found. Try with @insensitive or @i.
+newline Not Found. Try with @insensitive or @i.
+we Not Found. Try with @insensitive or @i.
+we Not Found. Try with @insensitive or @i.
+we Not Found. Try with @insensitive or @i.
+we Not Found.
+champions Not Found. Try with @insensitive or @i.
+we Not Found.
+CHAMPIONS Not Found.
+potatio Not Found.
+potato Not Found.
+deep Not Found.
+gerp_test_dir/punct.txt:1: comp comp. Comp -comp &&comp comp?! @#comp?@!
+We Not Found. Try with @insensitive or @i.
+are Not Found. Try with @insensitive or @i.
+the Not Found. Try with @insensitive or @i.
+champions Not Found. Try with @insensitive or @i.
+we Not Found.
+ARE Not Found. Try with @insensitive or @i.
+The Not Found. Try with @insensitive or @i.
+CHAMPIONS Not Found. Try with @insensitive or @i.
+gerp_test_dir/punct.txt:1: comp comp. Comp -comp &&comp comp?! @#comp?@!
+gerp_test_dir/punct.txt:1: comp comp. Comp -comp &&comp comp?! @#comp?@!
+gerp_test_dir/punct.txt:1: comp comp. Comp -comp &&comp comp?! @#comp?@!
+gerp_test_dir/punct.txt:1: comp comp. Comp -comp &&comp comp?! @#comp?@!
+gerp_test_dir/punct.txt:1: comp comp. Comp -comp &&comp comp?! @#comp?@!
+gerp_test_dir/punct.txt:2: comp&!$15 is one word
+gerp_test_dir/punct.txt:4: @##!!#!@!#COMP-15!!!!!!!
+gerp_test_dir/punct.txt:4: @##!!#!@!#COMP-15!!!!!!!
+2026 Not Found. Try with @insensitive or @i.
+15 Not Found. Try with @insensitive or @i.
+Tabs Not Found. Try with @insensitive or @i.
+words Not Found. Try with @insensitive or @i.
+we Not Found. Try with @insensitive or @i.
