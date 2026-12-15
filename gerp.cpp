@@ -1,3 +1,18 @@
+/*
+ * gerp.cpp
+ * Sharon Kuang (skuang01) and Bryan Li (bli20)
+ * Date: 12/13/2026
+ *
+ * CS 15 - Project 4: gerp
+ *
+ * Purpose: Implementation of Gerp class. Builds index with FSTree to go 
+ * through directory recursively, reads files line by line, splits each line
+ * into words based on whitespace, gets rid of starting and ending 
+ * non-alphanumeric characters, and puts each word into HashTable. Query loop 
+ * reads commands from cin, prompts "Query? ", and writes every result line or 
+ * not-found message
+ */
+
 #include "gerp.h"
 #include "FSTree.h"
 #include "processing.h"
@@ -228,7 +243,7 @@ void Gerp::print_results(const vector<int> &lines){
 string Gerp::to_lower(const string &s){
     string final_string = s;
     for (size_t i = 0; i < final_string.length(); i++){
-        final_string[i] = to_lower(final_string[i]);
+        final_string[i] = tolower(final_string[i]);
     }
     return final_string;
 }

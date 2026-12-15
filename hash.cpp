@@ -1,6 +1,8 @@
 /*
  * hash.cpp
- *
+ * Sharon Kuang (skuang01) and Bryan Li (bli20)
+ * Date: 12/13/2026
+
  * CS 15 - Project 4: gerp
  *
  * Purpose:

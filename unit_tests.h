@@ -122,9 +122,7 @@ void inner_resize_keep_all(){
     assert(h.find("t" + to_string(N)) == nullptr);
 }
 
-// A word's line list keeps growing correctly across a resize.
-void inner_lines_survive_resize()
-{
+void inner_lines_survive_resize(){
     InnerHashTable h;
     h.insert("keep", 0);
     for (int i = 1; i <= 100; i++) {
@@ -139,20 +137,14 @@ void inner_lines_survive_resize()
     assert((*lines)[1] == 500);
 }
 
-/* ================================================================
- *                       HashTable tests
- * ================================================================ */
+//hash table tests
 
-// A brand-new outer table has nothing in it.
-void outer_empty_table()
-{
+void empty_outer_table(){
     HashTable h;
-    assert(h.find("we") == nullptr);
+    assert(h.find("bello") == nullptr);
 }
 
-// Inserting creates an outer entry keyed by the lowercase word.
-void outer_insert_one()
-{
+void outer_insert_one(){
     HashTable h;
     h.insert("we", "We", 7);
 
@@ -168,74 +160,60 @@ void outer_insert_one()
     assert((*exact)[0] == 7);
 }
 
-// Every capitalization lands in the SAME outer entry, but in DIFFERENT
-// inner entries. This is the core "hash in a hash" behavior.
-void outer_variants_share_entry()
-{
+void outer_variants_share_same_entry(){
     HashTable h;
     h.insert("we", "We", 0);
     h.insert("we", "we", 1);
     h.insert("we", "WE", 2);
 
-    const OuterTableValue *v = h.find("we");
-    assert(v != nullptr);
+    const OuterTableValue *val = h.find("we");
+    assert(val != nullptr);
 
-    // @i answer: all three lines
-    assert(v->all_lines.size() == 3);
-    assert(v->all_lines[0] == 0);
-    assert(v->all_lines[1] == 1);
-    assert(v->all_lines[2] == 2);
+    assert(val->all_lines.size() == 3);
+    assert(val->all_lines[0] == 0);
+    assert(val->all_lines[1] == 1);
+    assert(val->all_lines[2] == 2);
 
-    // case-sensitive answers: one line each
-    assert(v->caseSenTable.size() == 3);
-    assert((*v->caseSenTable.find("We"))[0] == 0);
-    assert((*v->caseSenTable.find("we"))[0] == 1);
-    assert((*v->caseSenTable.find("WE"))[0] == 2);
-    assert(v->caseSenTable.find("wE") == nullptr);
+    assert(val->caseSenTable.size() == 3);
+    assert((*val->caseSenTable.find("We"))[0] == 0);
+    assert((*val->caseSenTable.find("we"))[0] == 1);
+    assert((*val->caseSenTable.find("WE"))[0] == 2);
+    assert(val->caseSenTable.find("wE") == nullptr);
 }
 
-// Two capitalizations on the same line ("We went, we won") must give
-// that line only ONCE in all_lines, but once in EACH inner list.
-void outer_all_lines_no_duplicates()
-{
+void outer_all_lines_no_duplicates(){
     HashTable h;
     h.insert("we", "We", 4);
     h.insert("we", "we", 4);
     h.insert("we", "we", 4);
 
-    const OuterTableValue *v = h.find("we");
-    assert(v->all_lines.size() == 1);
-    assert(v->all_lines[0] == 4);
+    const OuterTableValue *val = h.find("we");
+    assert(val->all_lines.size() == 1);
+    assert(val->all_lines[0] == 4);
 
-    assert(v->caseSenTable.find("We")->size() == 1);
-    assert(v->caseSenTable.find("we")->size() == 1);
+    assert(val->caseSenTable.find("We")->size() == 1);
+    assert(val->caseSenTable.find("we")->size() == 1);
 }
 
-// Different words stay completely separate.
-void outer_different_words_separate()
-{
+void outer_different_words_separate(){
     HashTable h;
-    h.insert("we", "we", 1);
-    h.insert("are", "are", 1);
-    h.insert("champions", "Champions", 2);
+    h.insert("this", "this", 1);
+    h.insert("is", "is", 1);
+    h.insert("cs15", "Cs15", 2);
 
-    assert(h.find("we")->all_lines.size() == 1);
-    assert(h.find("are")->all_lines.size() == 1);
-    assert(h.find("champions")->all_lines[0] == 2);
-    assert(h.find("the") == nullptr);
+    assert(h.find("this")->all_lines.size() == 1);
+    assert(h.find("is")->all_lines.size() == 1);
+    assert(h.find("cs15")->all_lines[0] == 2);
+    assert(h.find("hi") == nullptr);
 }
 
-// find() expects a LOWERCASE key. Passing a capitalized key finds
-// nothing - this documents that the caller (Gerp) must lowercase.
-void outer_find_needs_lowercase_key()
-{
+void outer_find_needs_lowercase_key(){
     HashTable h;
-    h.insert("we", "We", 1);
-    assert(h.find("we") != nullptr);
-    assert(h.find("We") == nullptr);
+    h.insert("hi", "Hi", 1);
+    assert(h.find("hi") != nullptr);
+    assert(h.find("Hi") == nullptr);
 }
 
-// Insert enough distinct words to force several outer resizes.
 void outer_resize_keeps_everything(){
     HashTable h;
     const int N = 5000;
@@ -245,40 +223,36 @@ void outer_resize_keeps_everything(){
     }
     for (int i = 0; i < N; i++) {
         string w = "word" + to_string(i);
-        const OuterTableValue *v = h.find(w);
-        assert(v != nullptr);
-        assert(v->lowercaseWord == w);
-        assert(v->all_lines.size() == 1);
-        assert(v->all_lines[0] == i);
-        assert(v->caseSenTable.find(w) != nullptr);
+        const OuterTableValue *val = h.find(w);
+        assert(val != nullptr);
+        assert(val->lowercaseWord == w);
+        assert(val->all_lines.size() == 1);
+        assert(val->all_lines[0] == i);
+        assert(val->caseSenTable.find(w) != nullptr);
     }
 }
 
-// An entry's inner table and all_lines must survive an outer resize
-// intact (resize copies/moves the whole OuterTableValue).
-void outer_inner_table_survives_resize()
-{
+void outer_inner_table_survives_resize(){
     HashTable h;
-    h.insert("we", "We", 0);
-    h.insert("we", "we", 1);
+    h.insert("hi", "Hi", 0);
+    h.insert("hi", "hi", 1);
 
-    for (int i = 0; i < 3000; i++) {           // forces outer resizes
+    for (int i = 0; i < 3000; i++) {
         string w = "filler" + to_string(i);
         h.insert(w, w, i + 2);
     }
-    h.insert("we", "WE", 9000);
+    h.insert("hi", "HI", 9000);
 
-    const OuterTableValue *v = h.find("we");
-    assert(v != nullptr);
-    assert(v->all_lines.size() == 3);
-    assert(v->all_lines[2] == 9000);
-    assert(v->caseSenTable.size() == 3);
-    assert((*v->caseSenTable.find("We"))[0] == 0);
-    assert((*v->caseSenTable.find("we"))[0] == 1);
-    assert((*v->caseSenTable.find("WE"))[0] == 9000);
+    const OuterTableValue *val = h.find("hi");
+    assert(val != nullptr);
+    assert(val->all_lines.size() == 3);
+    assert(val->all_lines[2] == 9000);
+    assert(val->caseSenTable.size() == 3);
+    assert((*val->caseSenTable.find("Hi"))[0] == 0);
+    assert((*val->caseSenTable.find("hi"))[0] == 1);
+    assert((*val->caseSenTable.find("HI"))[0] == 9000);
 }
 
-// Words with symbols in the middle are just normal keys.
 void outer_symbols_in_middle(){
     HashTable h;
     h.insert("comp&!$15", "comp&!$15", 3);
@@ -299,7 +273,6 @@ void strip_spec_examples(){
     assert(stripNonAlphaNum("@##!!#!@!#COMP-15!!!!!!!") == "COMP-15");
 }
 
-//nonalpha char in the middle of alphanumeric char are kept
 void strip_keeps_middle(){
     assert(stripNonAlphaNum("comp&!$67") == "comp&!$67");
     assert(stripNonAlphaNum("!!don't!!") == "don't");

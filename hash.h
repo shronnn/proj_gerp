@@ -1,3 +1,22 @@
+/*
+ * hash.h
+ * Sharon Kuang (skuang01) and Bryan Li (bli20)
+ * Date: 12/13/2026
+ *
+ * CS 15 - Project 4: gerp
+ *
+ * Purpose:
+ * Interface for a two-level "hash in a hash" index of words.
+ * HashTable (outer) is keyed by the lowercase form of a word, and each
+ * entry stores every line any capitalization of that word appears on
+ * (used for case-insensitive queries) plus an InnerHashTable. The
+ * InnerHashTable is keyed by the word's exact capitalization and stores
+ * the lines that exact spelling appears on (used for case-sensitive
+ * queries). Lines are stored as int indices, not text, to save memory.
+ * Both tables use separate chaining and resize when the load factor
+ * reaches 0.7.
+ */
+
 #ifndef HASH_H
 #define HASH_H
 
