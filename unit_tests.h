@@ -159,8 +159,8 @@ void outer_insert_one()
     const OuterTableValue *v = h.find("we");
     assert(v != nullptr);
     assert(v->lowercaseWord == "we");
-    assert(v->allLines.size() == 1);
-    assert(v->allLines[0] == 7);
+    assert(v->all_lines.size() == 1);
+    assert(v->all_lines[0] == 7);
 
     const vector<int> *exact = v->caseSenTable.find("We");
     assert(exact != nullptr);
@@ -181,10 +181,10 @@ void outer_variants_share_entry()
     assert(v != nullptr);
 
     // @i answer: all three lines
-    assert(v->allLines.size() == 3);
-    assert(v->allLines[0] == 0);
-    assert(v->allLines[1] == 1);
-    assert(v->allLines[2] == 2);
+    assert(v->all_lines.size() == 3);
+    assert(v->all_lines[0] == 0);
+    assert(v->all_lines[1] == 1);
+    assert(v->all_lines[2] == 2);
 
     // case-sensitive answers: one line each
     assert(v->caseSenTable.size() == 3);
@@ -195,8 +195,8 @@ void outer_variants_share_entry()
 }
 
 // Two capitalizations on the same line ("We went, we won") must give
-// that line only ONCE in allLines, but once in EACH inner list.
-void outer_allLines_no_duplicates()
+// that line only ONCE in all_lines, but once in EACH inner list.
+void outer_all_lines_no_duplicates()
 {
     HashTable h;
     h.insert("we", "We", 4);
@@ -204,8 +204,8 @@ void outer_allLines_no_duplicates()
     h.insert("we", "we", 4);
 
     const OuterTableValue *v = h.find("we");
-    assert(v->allLines.size() == 1);
-    assert(v->allLines[0] == 4);
+    assert(v->all_lines.size() == 1);
+    assert(v->all_lines[0] == 4);
 
     assert(v->caseSenTable.find("We")->size() == 1);
     assert(v->caseSenTable.find("we")->size() == 1);
@@ -219,9 +219,9 @@ void outer_different_words_separate()
     h.insert("are", "are", 1);
     h.insert("champions", "Champions", 2);
 
-    assert(h.find("we")->allLines.size() == 1);
-    assert(h.find("are")->allLines.size() == 1);
-    assert(h.find("champions")->allLines[0] == 2);
+    assert(h.find("we")->all_lines.size() == 1);
+    assert(h.find("are")->all_lines.size() == 1);
+    assert(h.find("champions")->all_lines[0] == 2);
     assert(h.find("the") == nullptr);
 }
 
@@ -248,13 +248,13 @@ void outer_resize_keeps_everything(){
         const OuterTableValue *v = h.find(w);
         assert(v != nullptr);
         assert(v->lowercaseWord == w);
-        assert(v->allLines.size() == 1);
-        assert(v->allLines[0] == i);
+        assert(v->all_lines.size() == 1);
+        assert(v->all_lines[0] == i);
         assert(v->caseSenTable.find(w) != nullptr);
     }
 }
 
-// An entry's inner table and allLines must survive an outer resize
+// An entry's inner table and all_lines must survive an outer resize
 // intact (resize copies/moves the whole OuterTableValue).
 void outer_inner_table_survives_resize()
 {
@@ -270,8 +270,8 @@ void outer_inner_table_survives_resize()
 
     const OuterTableValue *v = h.find("we");
     assert(v != nullptr);
-    assert(v->allLines.size() == 3);
-    assert(v->allLines[2] == 9000);
+    assert(v->all_lines.size() == 3);
+    assert(v->all_lines[2] == 9000);
     assert(v->caseSenTable.size() == 3);
     assert((*v->caseSenTable.find("We"))[0] == 0);
     assert((*v->caseSenTable.find("we"))[0] == 1);

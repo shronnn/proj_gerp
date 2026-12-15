@@ -182,6 +182,11 @@ void HashTable::insert(string lowercaseWord, string exactWord, int lineId)
     // Check if the lowercase word already exists
     for (int i = 0; i < (int)hashTable[index].size(); i++) {
         if (hashTable[index][i].lowercaseWord == lowercaseWord) {
+            vector<int> &all = hashTable[index][i].all_lines;
+
+            if (all.empty() or all.back() != lineId) {
+                all.push_back(lineId);
+            }
 
             hashTable[index][i].caseSenTable.insert(exactWord, lineId);
 
@@ -192,6 +197,7 @@ void HashTable::insert(string lowercaseWord, string exactWord, int lineId)
     // Create a new outer entry
     OuterTableValue newEntry;
     newEntry.lowercaseWord = lowercaseWord;
+    newEntry.all_lines.push_back(lineId);
     newEntry.caseSenTable.insert(exactWord, lineId);
 
     hashTable[index].push_back(newEntry);

@@ -1,35 +1,67 @@
-#ifndef __HASH_H
-#define __HASH_H
+#ifndef HASH_H
+#define HASH_H
 
-class Hash {
-    public:
-        Hash();
-        //putting data into the table; will get called for every word
-        void insert(const string &word, int line_index);
+#include <string>
+#include <vector>
 
-        bool findSensitive();
+using namespace std;
 
-        bool findInsensitive();
+/*
+    inner hash table
+    key: word's hash function
+    value: struct of the word & all the lines it appears on
+*/
+struct InnerTableValue {
+    string exactWord;
+    vector<int> lineInfo;
+};
+class InnerHashTable {
+public:
+    InnerHashTable();
 
-    private:
-        struct Variant {
-            //exact spelling
-            string word;
-            //the line where this spelling is; vector for multiple occurances
-            vector<int> lines;
-        };
-        
-        struct WordInfo {
-            //the lowercase version of word to check for correct word
-            string lowerVer; 
-            //all lines where the word is seen
-            vector<int> allLines;
-            //exact spellings (case sensitive)
-            vector<Variant> variations;
-            //each bucket holds the index #s to the variant vector
-            vector<vector<int>> varBuckets;
-        };
+    void insert(string word, int lineId);
+    const vector<int> *find(string word) const;
+    int size() const;
 
-        void expandOuterHash();
-        
-}
+private:
+    static const int INITIAL_TABLE_SIZE = 25;
+
+    int currentTableSize;
+    int entryCount;
+
+    vector<vector<InnerTableValue>> buckets;
+
+    int hashFunction(string word) const;
+    void resize();
+};
+
+/*
+    main hash table for all indexed words.
+    key: lowercase & case insenstive's word's hash function
+    value: struct of the word & location to that case insentivie's hash table
+*/
+struct OuterTableValue {
+    string lowercaseWord;
+    InnerHashTable caseSenTable;
+    vector<int> all_lines;
+};
+class HashTable {
+public:
+    HashTable();
+
+    void insert(string lowercaseWord, string exactWord, int lineId);
+    const OuterTableValue *find(string lowercaseWord) const;
+
+private:
+    static const int INITIAL_TABLE_SIZE = 25;
+
+    int currentTableSize;
+    int entryCount;
+
+    vector<vector<OuterTableValue>> hashTable;
+
+    int hashFunction(string word) const;
+    void resize();
+};
+
+#endif
