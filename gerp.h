@@ -31,7 +31,8 @@ class Gerp {
             std::string text; //the entire line in the file
         };
         std::vector<string> file_paths; //list of the path for every file
-        std::vector<LineInfo> all_lines; //every line in the directory is in here
+        //every line in the directory is in here
+        std::vector<LineInfo> all_lines;
         HashTable index; //connects all the words to the list of lines
         std::ofstream outfile; //the file that the results are put into
 

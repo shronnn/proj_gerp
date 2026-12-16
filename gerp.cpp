@@ -87,7 +87,7 @@ void Gerp::index_file(const string &path){
     file_paths.push_back(path);
 
     ifstream in(path);
-    if (!in){
+    if (not in){
         return;
     }
 
@@ -136,7 +136,7 @@ void Gerp::index_line(const string &line, int line_index){
  */
 void Gerp::handle_part(const string &part, int line_index){
     string word = stripNonAlphaNum(part);
-    if (!word.empty()){
+    if (not word.empty()){
         index.insert(to_lower(word), word, line_index);
     }
 }
@@ -149,27 +149,31 @@ void Gerp::handle_part(const string &part, int line_index){
  * returns:   none
  * effects:   prints prompts and goodbye; runs searches
  */
-void Gerp::cmd_loop(){
+void Gerp::cmd_loop()
+{
     string cmd;
-
     cout << "Query? ";
 
-    while (cin >> cmd){
-        if (cmd == "@q" or cmd == "@quit"){
+    while (cin >> cmd) {
+        if (cmd == "@q" or cmd == "@quit") {
             break;
         }
-        else if (cmd == "@i" or cmd == "@insensitive"){
+        else if (cmd == "@i" or cmd == "@insensitive") {
             string word;
-            if (cin >> word){
-                search(word, true);
+
+            if (not(cin >> word)) {
+                break;
             }
+            search(word, true);
         }
-        else if (cmd == "@f"){
+        else if (cmd == "@f") {
             string new_name;
-            if (cin >> new_name){
-                outfile.close();
-                outfile.open(new_name);
+
+            if (not(cin >> new_name)) {
+                break;
             }
+            outfile.close();
+            outfile.open(new_name);
         }
         else {
             search(cmd, false);
@@ -192,7 +196,7 @@ void Gerp::search(const string &query, bool insens){
     string word = stripNonAlphaNum(query);
     const OuterTableValue *outer = index.find(to_lower(word));
 
-    if (insens == true){
+    if (insens){
         if (outer != nullptr){
             print_results(outer->all_lines);
         }

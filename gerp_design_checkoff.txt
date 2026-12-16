@@ -33,9 +33,11 @@ Structs: 
 
 Answer: 
 
-Bigger hash: has a case-insensitive version of the word(all lowercase) that maps to the smaller hash table 
+Bigger hash: has a case-insensitive version of the word(all lowercase) that maps
+to the smaller hash table 
 
-Smaller hash that goes inside the bigger hash: has the case-sensitive version of the words and maps to the occurrence of each version of that word
+Smaller hash that goes inside the bigger hash: has the case-sensitive version of
+the words and maps to the occurrence of each version of that word
 
 data structure to build index:
 
